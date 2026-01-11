@@ -1,0 +1,966 @@
+/usr/local/lib/python3.8/dist-packages/scipy/__init__.py:138: UserWarning: A NumPy version >=1.16.5 and <1.23.0 is required for this version of SciPy (detected version 1.24.4)
+  warnings.warn(f"A NumPy version >={np_minversion} and <{np_maxversion} is required for this version of "
+2025-12-28 19:14:48 - __main__ - INFO - 正在加载模型...
+2025-12-28 19:15:05 - __main__ - INFO - 模型加载完成，耗时: 16.46 秒
+2025-12-28 19:15:05 - __main__ - INFO - 
+启动 HTTP 服务，端口: 5000
+2025-12-28 19:15:05 - __main__ - INFO - API 文档:
+2025-12-28 19:15:05 - __main__ - INFO -   GET  /health - 健康检查
+2025-12-28 19:15:05 - __main__ - INFO -   POST /score - 计算图片分数
+2025-12-28 19:15:05 - __main__ - INFO -   POST /rank  - 对多张图片排序
+
+正在加载 ImageReward 模型...
+使用本地模型文件: /home/infer/liuyijun/test_reward_model/TestRewardModel/ImageReward/checkpoint/ImageReward.pt
+使用本地配置文件: /home/infer/liuyijun/test_reward_model/TestRewardModel/ImageReward/checkpoint/med_config.json
+load checkpoint from /home/infer/liuyijun/test_reward_model/TestRewardModel/ImageReward/checkpoint/ImageReward.pt
+checkpoint loaded
+模型加载完成！
+ * Serving Flask app 'http_service'
+ * Debug mode: off
+2025-12-28 19:15:05 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://162.105.146.217:5000
+2025-12-28 19:15:05 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-12-28 19:15:22 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A grand mountain range at sunset with bright colors in the sky, image_path: results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-0_512x512.png
+2025-12-28 19:15:22 - __main__ - ERROR - [SCORE] 处理请求时发生错误: Image file not found: results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-0_512x512.png
+Traceback (most recent call last):
+  File "./http_service.py", line 85, in score
+    score_result = service.score(prompt, image_path)
+  File "/home/infer/liuyijun/test_reward_model/TestRewardModel/model_service.py", line 160, in score
+    scores = self._model.score(prompt, image_path)
+  File "/usr/local/lib/python3.8/dist-packages/ImageReward/ImageReward.py", line 106, in score
+    _, rewards = self.inference_rank(prompt, image)
+  File "/usr/local/lib/python3.8/dist-packages/ImageReward/ImageReward.py", line 154, in inference_rank
+    raise FileNotFoundError(f'Image file not found: {generation}')
+FileNotFoundError: Image file not found: results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-0_512x512.png
+2025-12-28 19:15:22 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 19:15:22] "[35m[1mPOST /score HTTP/1.1[0m" 500 -
+2025-12-28 19:15:24 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A future city with neon lights and flying cars, image_path: results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-2_512x512.png
+2025-12-28 19:15:24 - __main__ - ERROR - [SCORE] 处理请求时发生错误: Image file not found: results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-2_512x512.png
+Traceback (most recent call last):
+  File "./http_service.py", line 85, in score
+    score_result = service.score(prompt, image_path)
+  File "/home/infer/liuyijun/test_reward_model/TestRewardModel/model_service.py", line 160, in score
+    scores = self._model.score(prompt, image_path)
+  File "/usr/local/lib/python3.8/dist-packages/ImageReward/ImageReward.py", line 106, in score
+    _, rewards = self.inference_rank(prompt, image)
+  File "/usr/local/lib/python3.8/dist-packages/ImageReward/ImageReward.py", line 154, in inference_rank
+    raise FileNotFoundError(f'Image file not found: {generation}')
+FileNotFoundError: Image file not found: results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-2_512x512.png
+2025-12-28 19:15:24 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 19:15:24] "[35m[1mPOST /score HTTP/1.1[0m" 500 -
+2025-12-28 19:15:28 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A quiet Japanese garden with cherry trees and a fish pond, image_path: results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-1_512x512.png
+2025-12-28 19:15:28 - __main__ - ERROR - [SCORE] 处理请求时发生错误: Image file not found: results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-1_512x512.png
+Traceback (most recent call last):
+  File "./http_service.py", line 85, in score
+    score_result = service.score(prompt, image_path)
+  File "/home/infer/liuyijun/test_reward_model/TestRewardModel/model_service.py", line 160, in score
+    scores = self._model.score(prompt, image_path)
+  File "/usr/local/lib/python3.8/dist-packages/ImageReward/ImageReward.py", line 106, in score
+    _, rewards = self.inference_rank(prompt, image)
+  File "/usr/local/lib/python3.8/dist-packages/ImageReward/ImageReward.py", line 154, in inference_rank
+    raise FileNotFoundError(f'Image file not found: {generation}')
+FileNotFoundError: Image file not found: results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-1_512x512.png
+2025-12-28 19:15:28 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 19:15:28] "[35m[1mPOST /score HTTP/1.1[0m" 500 -
+2025-12-28 19:15:32 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: Colorful fish swimming in a coral reef under the sea, image_path: results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-5_512x512.png
+2025-12-28 19:15:32 - __main__ - ERROR - [SCORE] 处理请求时发生错误: Image file not found: results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-5_512x512.png
+Traceback (most recent call last):
+  File "./http_service.py", line 85, in score
+    score_result = service.score(prompt, image_path)
+  File "/home/infer/liuyijun/test_reward_model/TestRewardModel/model_service.py", line 160, in score
+    scores = self._model.score(prompt, image_path)
+  File "/usr/local/lib/python3.8/dist-packages/ImageReward/ImageReward.py", line 106, in score
+    _, rewards = self.inference_rank(prompt, image)
+  File "/usr/local/lib/python3.8/dist-packages/ImageReward/ImageReward.py", line 154, in inference_rank
+    raise FileNotFoundError(f'Image file not found: {generation}')
+FileNotFoundError: Image file not found: results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-5_512x512.png
+2025-12-28 19:15:32 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 19:15:32] "[35m[1mPOST /score HTTP/1.1[0m" 500 -
+2025-12-28 19:15:35 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A warm coffee shop with yellow lights and bookshelves, image_path: results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-3_512x512.png
+2025-12-28 19:15:35 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A magic forest with glowing mushrooms and little lights, image_path: results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-4_512x512.png
+2025-12-28 19:15:35 - __main__ - ERROR - [SCORE] 处理请求时发生错误: Image file not found: results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-3_512x512.png
+Traceback (most recent call last):
+  File "./http_service.py", line 85, in score
+    score_result = service.score(prompt, image_path)
+  File "/home/infer/liuyijun/test_reward_model/TestRewardModel/model_service.py", line 160, in score
+    scores = self._model.score(prompt, image_path)
+  File "/usr/local/lib/python3.8/dist-packages/ImageReward/ImageReward.py", line 106, in score
+    _, rewards = self.inference_rank(prompt, image)
+  File "/usr/local/lib/python3.8/dist-packages/ImageReward/ImageReward.py", line 154, in inference_rank
+    raise FileNotFoundError(f'Image file not found: {generation}')
+FileNotFoundError: Image file not found: results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-3_512x512.png
+2025-12-28 19:15:35 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 19:15:35] "[35m[1mPOST /score HTTP/1.1[0m" 500 -
+2025-12-28 19:15:35 - __main__ - ERROR - [SCORE] 处理请求时发生错误: Image file not found: results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-4_512x512.png
+Traceback (most recent call last):
+  File "./http_service.py", line 85, in score
+    score_result = service.score(prompt, image_path)
+  File "/home/infer/liuyijun/test_reward_model/TestRewardModel/model_service.py", line 160, in score
+    scores = self._model.score(prompt, image_path)
+  File "/usr/local/lib/python3.8/dist-packages/ImageReward/ImageReward.py", line 106, in score
+    _, rewards = self.inference_rank(prompt, image)
+  File "/usr/local/lib/python3.8/dist-packages/ImageReward/ImageReward.py", line 154, in inference_rank
+    raise FileNotFoundError(f'Image file not found: {generation}')
+FileNotFoundError: Image file not found: results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-4_512x512.png
+2025-12-28 19:15:35 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 19:15:35] "[35m[1mPOST /score HTTP/1.1[0m" 500 -
+2025-12-28 19:15:42 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: An old train crossing a bridge over a deep valley, image_path: results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-6_512x512.png
+2025-12-28 19:15:42 - __main__ - ERROR - [SCORE] 处理请求时发生错误: Image file not found: results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-6_512x512.png
+Traceback (most recent call last):
+  File "./http_service.py", line 85, in score
+    score_result = service.score(prompt, image_path)
+  File "/home/infer/liuyijun/test_reward_model/TestRewardModel/model_service.py", line 160, in score
+    scores = self._model.score(prompt, image_path)
+  File "/usr/local/lib/python3.8/dist-packages/ImageReward/ImageReward.py", line 106, in score
+    _, rewards = self.inference_rank(prompt, image)
+  File "/usr/local/lib/python3.8/dist-packages/ImageReward/ImageReward.py", line 154, in inference_rank
+    raise FileNotFoundError(f'Image file not found: {generation}')
+FileNotFoundError: Image file not found: results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-6_512x512.png
+2025-12-28 19:15:42 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 19:15:42] "[35m[1mPOST /score HTTP/1.1[0m" 500 -
+2025-12-28 19:15:47 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A modern simple apartment with big windows, image_path: results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-7_512x512.png
+2025-12-28 19:15:47 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A castle on a hilltop surrounded by clouds, image_path: results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-8_512x512.png
+2025-12-28 19:15:47 - __main__ - ERROR - [SCORE] 处理请求时发生错误: Image file not found: results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-7_512x512.png
+Traceback (most recent call last):
+  File "./http_service.py", line 85, in score
+    score_result = service.score(prompt, image_path)
+  File "/home/infer/liuyijun/test_reward_model/TestRewardModel/model_service.py", line 160, in score
+    scores = self._model.score(prompt, image_path)
+  File "/usr/local/lib/python3.8/dist-packages/ImageReward/ImageReward.py", line 106, in score
+    _, rewards = self.inference_rank(prompt, image)
+  File "/usr/local/lib/python3.8/dist-packages/ImageReward/ImageReward.py", line 154, in inference_rank
+    raise FileNotFoundError(f'Image file not found: {generation}')
+FileNotFoundError: Image file not found: results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-7_512x512.png
+2025-12-28 19:15:47 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 19:15:47] "[35m[1mPOST /score HTTP/1.1[0m" 500 -
+2025-12-28 19:15:47 - __main__ - ERROR - [SCORE] 处理请求时发生错误: Image file not found: results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-8_512x512.png
+Traceback (most recent call last):
+  File "./http_service.py", line 85, in score
+    score_result = service.score(prompt, image_path)
+  File "/home/infer/liuyijun/test_reward_model/TestRewardModel/model_service.py", line 160, in score
+    scores = self._model.score(prompt, image_path)
+  File "/usr/local/lib/python3.8/dist-packages/ImageReward/ImageReward.py", line 106, in score
+    _, rewards = self.inference_rank(prompt, image)
+  File "/usr/local/lib/python3.8/dist-packages/ImageReward/ImageReward.py", line 154, in inference_rank
+    raise FileNotFoundError(f'Image file not found: {generation}')
+FileNotFoundError: Image file not found: results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-8_512x512.png
+2025-12-28 19:15:47 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 19:15:47] "[35m[1mPOST /score HTTP/1.1[0m" 500 -
+2025-12-28 19:15:48 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A busy street market in Asia with people selling food, image_path: results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-9_512x512.png
+2025-12-28 19:15:48 - __main__ - ERROR - [SCORE] 处理请求时发生错误: Image file not found: results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-9_512x512.png
+Traceback (most recent call last):
+  File "./http_service.py", line 85, in score
+    score_result = service.score(prompt, image_path)
+  File "/home/infer/liuyijun/test_reward_model/TestRewardModel/model_service.py", line 160, in score
+    scores = self._model.score(prompt, image_path)
+  File "/usr/local/lib/python3.8/dist-packages/ImageReward/ImageReward.py", line 106, in score
+    _, rewards = self.inference_rank(prompt, image)
+  File "/usr/local/lib/python3.8/dist-packages/ImageReward/ImageReward.py", line 154, in inference_rank
+    raise FileNotFoundError(f'Image file not found: {generation}')
+FileNotFoundError: Image file not found: results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-9_512x512.png
+2025-12-28 19:15:48 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 19:15:48] "[35m[1mPOST /score HTTP/1.1[0m" 500 -
+2025-12-28 19:23:28 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A grand mountain range at sunset with bright colors in the sky, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-0_512x512.png
+2025-12-28 19:23:29 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-0_512x512.png, 评分: 0.4844, 耗时: 0.8885秒
+2025-12-28 19:23:29 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 19:23:29] "POST /score HTTP/1.1" 200 -
+2025-12-28 19:23:31 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A future city with neon lights and flying cars, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-2_512x512.png
+2025-12-28 19:23:31 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-2_512x512.png, 评分: 1.8625, 耗时: 0.0578秒
+2025-12-28 19:23:31 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 19:23:31] "POST /score HTTP/1.1" 200 -
+2025-12-28 19:23:34 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A quiet Japanese garden with cherry trees and a fish pond, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-1_512x512.png
+2025-12-28 19:23:34 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: Colorful fish swimming in a coral reef under the sea, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-5_512x512.png
+2025-12-28 19:23:34 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-1_512x512.png, 评分: 0.8359, 耗时: 0.0640秒
+2025-12-28 19:23:34 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 19:23:34] "POST /score HTTP/1.1" 200 -
+2025-12-28 19:23:34 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-5_512x512.png, 评分: 0.2236, 耗时: 0.0889秒
+2025-12-28 19:23:34 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 19:23:34] "POST /score HTTP/1.1" 200 -
+2025-12-28 19:23:41 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A warm coffee shop with yellow lights and bookshelves, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-3_512x512.png
+2025-12-28 19:23:41 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: An old train crossing a bridge over a deep valley, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-6_512x512.png
+2025-12-28 19:23:41 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A magic forest with glowing mushrooms and little lights, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-4_512x512.png
+2025-12-28 19:23:41 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-6_512x512.png, 评分: 0.8257, 耗时: 0.0963秒
+2025-12-28 19:23:41 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 19:23:41] "POST /score HTTP/1.1" 200 -
+2025-12-28 19:23:41 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-4_512x512.png, 评分: 1.1533, 耗时: 0.1072秒
+2025-12-28 19:23:41 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 19:23:41] "POST /score HTTP/1.1" 200 -
+2025-12-28 19:23:41 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-3_512x512.png, 评分: 0.2257, 耗时: 0.1213秒
+2025-12-28 19:23:41 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 19:23:41] "POST /score HTTP/1.1" 200 -
+2025-12-28 19:23:46 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A modern simple apartment with big windows, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-7_512x512.png
+2025-12-28 19:23:46 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A busy street market in Asia with people selling food, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-9_512x512.png
+2025-12-28 19:23:46 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-7_512x512.png, 评分: 0.0132, 耗时: 0.0736秒
+2025-12-28 19:23:46 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 19:23:46] "POST /score HTTP/1.1" 200 -
+2025-12-28 19:23:46 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-9_512x512.png, 评分: 0.6539, 耗时: 0.0863秒
+2025-12-28 19:23:46 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 19:23:46] "POST /score HTTP/1.1" 200 -
+2025-12-28 19:23:47 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A castle on a hilltop surrounded by clouds, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-8_512x512.png
+2025-12-28 19:23:48 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-8_512x512.png, 评分: 1.6546, 耗时: 0.0545秒
+2025-12-28 19:23:48 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 19:23:48] "POST /score HTTP/1.1" 200 -
+2025-12-28 19:45:31 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A grand mountain range at sunset with bright colors in the sky, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-0_512x512.png
+2025-12-28 19:45:31 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-0_512x512.png, 评分: -0.8172, 耗时: 0.0543秒
+2025-12-28 19:45:31 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 19:45:31] "POST /score HTTP/1.1" 200 -
+2025-12-28 19:45:36 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A quiet Japanese garden with cherry trees and a fish pond, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-1_512x512.png
+2025-12-28 19:45:36 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-1_512x512.png, 评分: -0.3489, 耗时: 0.0514秒
+2025-12-28 19:45:36 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 19:45:36] "POST /score HTTP/1.1" 200 -
+2025-12-28 19:45:36 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A future city with neon lights and flying cars, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-2_512x512.png
+2025-12-28 19:45:36 - __main__ - ERROR - [SCORE] 处理请求时发生错误: image file is truncated
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.8/dist-packages/PIL/ImageFile.py", line 273, in load
+    s = read(self.decodermaxblock)
+  File "/usr/local/lib/python3.8/dist-packages/PIL/PngImagePlugin.py", line 962, in load_read
+    cid, pos, length = self.png.read()
+  File "/usr/local/lib/python3.8/dist-packages/PIL/PngImagePlugin.py", line 172, in read
+    length = i32(s)
+  File "/usr/local/lib/python3.8/dist-packages/PIL/_binary.py", line 95, in i32be
+    return unpack_from(">I", c, o)[0]
+struct.error: unpack_from requires a buffer of at least 4 bytes for unpacking 4 bytes at offset 0 (actual buffer size is 0)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "./http_service.py", line 85, in score
+    score_result = service.score(prompt, image_path)
+  File "/home/infer/liuyijun/test_reward_model/TestRewardModel/model_service.py", line 160, in score
+    scores = self._model.score(prompt, image_path)
+  File "/usr/local/lib/python3.8/dist-packages/ImageReward/ImageReward.py", line 106, in score
+    _, rewards = self.inference_rank(prompt, image)
+  File "/usr/local/lib/python3.8/dist-packages/ImageReward/ImageReward.py", line 161, in inference_rank
+    image = self.preprocess(pil_image).unsqueeze(0).to(self.device)
+  File "/usr/local/lib/python3.8/dist-packages/torchvision/transforms/transforms.py", line 95, in __call__
+    img = t(img)
+  File "/usr/local/lib/python3.8/dist-packages/torch/nn/modules/module.py", line 1501, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.8/dist-packages/torchvision/transforms/transforms.py", line 336, in forward
+    return F.resize(img, self.size, self.interpolation, self.max_size, self.antialias)
+  File "/usr/local/lib/python3.8/dist-packages/torchvision/transforms/functional.py", line 469, in resize
+    return F_pil.resize(img, size=output_size, interpolation=pil_interpolation)
+  File "/usr/local/lib/python3.8/dist-packages/torchvision/transforms/functional_pil.py", line 251, in resize
+    return img.resize(tuple(size[::-1]), interpolation)
+  File "/usr/local/lib/python3.8/dist-packages/PIL/Image.py", line 2293, in resize
+    self.load()
+  File "/usr/local/lib/python3.8/dist-packages/PIL/ImageFile.py", line 280, in load
+    raise OSError(msg) from e
+OSError: image file is truncated
+2025-12-28 19:45:37 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 19:45:37] "[35m[1mPOST /score HTTP/1.1[0m" 500 -
+2025-12-28 19:45:37 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: Colorful fish swimming in a coral reef under the sea, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-5_512x512.png
+2025-12-28 19:45:37 - __main__ - ERROR - [SCORE] 处理请求时发生错误: image file is truncated
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.8/dist-packages/PIL/ImageFile.py", line 273, in load
+    s = read(self.decodermaxblock)
+  File "/usr/local/lib/python3.8/dist-packages/PIL/PngImagePlugin.py", line 962, in load_read
+    cid, pos, length = self.png.read()
+  File "/usr/local/lib/python3.8/dist-packages/PIL/PngImagePlugin.py", line 172, in read
+    length = i32(s)
+  File "/usr/local/lib/python3.8/dist-packages/PIL/_binary.py", line 95, in i32be
+    return unpack_from(">I", c, o)[0]
+struct.error: unpack_from requires a buffer of at least 4 bytes for unpacking 4 bytes at offset 0 (actual buffer size is 0)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "./http_service.py", line 85, in score
+    score_result = service.score(prompt, image_path)
+  File "/home/infer/liuyijun/test_reward_model/TestRewardModel/model_service.py", line 160, in score
+    scores = self._model.score(prompt, image_path)
+  File "/usr/local/lib/python3.8/dist-packages/ImageReward/ImageReward.py", line 106, in score
+    _, rewards = self.inference_rank(prompt, image)
+  File "/usr/local/lib/python3.8/dist-packages/ImageReward/ImageReward.py", line 161, in inference_rank
+    image = self.preprocess(pil_image).unsqueeze(0).to(self.device)
+  File "/usr/local/lib/python3.8/dist-packages/torchvision/transforms/transforms.py", line 95, in __call__
+    img = t(img)
+  File "/usr/local/lib/python3.8/dist-packages/torch/nn/modules/module.py", line 1501, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.8/dist-packages/torchvision/transforms/transforms.py", line 336, in forward
+    return F.resize(img, self.size, self.interpolation, self.max_size, self.antialias)
+  File "/usr/local/lib/python3.8/dist-packages/torchvision/transforms/functional.py", line 469, in resize
+    return F_pil.resize(img, size=output_size, interpolation=pil_interpolation)
+  File "/usr/local/lib/python3.8/dist-packages/torchvision/transforms/functional_pil.py", line 251, in resize
+    return img.resize(tuple(size[::-1]), interpolation)
+  File "/usr/local/lib/python3.8/dist-packages/PIL/Image.py", line 2293, in resize
+    self.load()
+  File "/usr/local/lib/python3.8/dist-packages/PIL/ImageFile.py", line 280, in load
+    raise OSError(msg) from e
+OSError: image file is truncated
+2025-12-28 19:45:37 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 19:45:37] "[35m[1mPOST /score HTTP/1.1[0m" 500 -
+2025-12-28 19:45:38 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A modern simple apartment with big windows, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-7_512x512.png
+2025-12-28 19:45:38 - __main__ - ERROR - [SCORE] 处理请求时发生错误: image file is truncated
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.8/dist-packages/PIL/ImageFile.py", line 273, in load
+    s = read(self.decodermaxblock)
+  File "/usr/local/lib/python3.8/dist-packages/PIL/PngImagePlugin.py", line 962, in load_read
+    cid, pos, length = self.png.read()
+  File "/usr/local/lib/python3.8/dist-packages/PIL/PngImagePlugin.py", line 172, in read
+    length = i32(s)
+  File "/usr/local/lib/python3.8/dist-packages/PIL/_binary.py", line 95, in i32be
+    return unpack_from(">I", c, o)[0]
+struct.error: unpack_from requires a buffer of at least 4 bytes for unpacking 4 bytes at offset 0 (actual buffer size is 0)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "./http_service.py", line 85, in score
+    score_result = service.score(prompt, image_path)
+  File "/home/infer/liuyijun/test_reward_model/TestRewardModel/model_service.py", line 160, in score
+    scores = self._model.score(prompt, image_path)
+  File "/usr/local/lib/python3.8/dist-packages/ImageReward/ImageReward.py", line 106, in score
+    _, rewards = self.inference_rank(prompt, image)
+  File "/usr/local/lib/python3.8/dist-packages/ImageReward/ImageReward.py", line 161, in inference_rank
+    image = self.preprocess(pil_image).unsqueeze(0).to(self.device)
+  File "/usr/local/lib/python3.8/dist-packages/torchvision/transforms/transforms.py", line 95, in __call__
+    img = t(img)
+  File "/usr/local/lib/python3.8/dist-packages/torch/nn/modules/module.py", line 1501, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.8/dist-packages/torchvision/transforms/transforms.py", line 336, in forward
+    return F.resize(img, self.size, self.interpolation, self.max_size, self.antialias)
+  File "/usr/local/lib/python3.8/dist-packages/torchvision/transforms/functional.py", line 469, in resize
+    return F_pil.resize(img, size=output_size, interpolation=pil_interpolation)
+  File "/usr/local/lib/python3.8/dist-packages/torchvision/transforms/functional_pil.py", line 251, in resize
+    return img.resize(tuple(size[::-1]), interpolation)
+  File "/usr/local/lib/python3.8/dist-packages/PIL/Image.py", line 2293, in resize
+    self.load()
+  File "/usr/local/lib/python3.8/dist-packages/PIL/ImageFile.py", line 280, in load
+    raise OSError(msg) from e
+OSError: image file is truncated
+2025-12-28 19:45:38 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 19:45:38] "[35m[1mPOST /score HTTP/1.1[0m" 500 -
+2025-12-28 19:45:39 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A warm coffee shop with yellow lights and bookshelves, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-3_512x512.png
+2025-12-28 19:45:39 - __main__ - ERROR - [SCORE] 处理请求时发生错误: image file is truncated
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.8/dist-packages/PIL/ImageFile.py", line 273, in load
+    s = read(self.decodermaxblock)
+  File "/usr/local/lib/python3.8/dist-packages/PIL/PngImagePlugin.py", line 962, in load_read
+    cid, pos, length = self.png.read()
+  File "/usr/local/lib/python3.8/dist-packages/PIL/PngImagePlugin.py", line 172, in read
+    length = i32(s)
+  File "/usr/local/lib/python3.8/dist-packages/PIL/_binary.py", line 95, in i32be
+    return unpack_from(">I", c, o)[0]
+struct.error: unpack_from requires a buffer of at least 4 bytes for unpacking 4 bytes at offset 0 (actual buffer size is 0)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "./http_service.py", line 85, in score
+    score_result = service.score(prompt, image_path)
+  File "/home/infer/liuyijun/test_reward_model/TestRewardModel/model_service.py", line 160, in score
+    scores = self._model.score(prompt, image_path)
+  File "/usr/local/lib/python3.8/dist-packages/ImageReward/ImageReward.py", line 106, in score
+    _, rewards = self.inference_rank(prompt, image)
+  File "/usr/local/lib/python3.8/dist-packages/ImageReward/ImageReward.py", line 161, in inference_rank
+    image = self.preprocess(pil_image).unsqueeze(0).to(self.device)
+  File "/usr/local/lib/python3.8/dist-packages/torchvision/transforms/transforms.py", line 95, in __call__
+    img = t(img)
+  File "/usr/local/lib/python3.8/dist-packages/torch/nn/modules/module.py", line 1501, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.8/dist-packages/torchvision/transforms/transforms.py", line 336, in forward
+    return F.resize(img, self.size, self.interpolation, self.max_size, self.antialias)
+  File "/usr/local/lib/python3.8/dist-packages/torchvision/transforms/functional.py", line 469, in resize
+    return F_pil.resize(img, size=output_size, interpolation=pil_interpolation)
+  File "/usr/local/lib/python3.8/dist-packages/torchvision/transforms/functional_pil.py", line 251, in resize
+    return img.resize(tuple(size[::-1]), interpolation)
+  File "/usr/local/lib/python3.8/dist-packages/PIL/Image.py", line 2293, in resize
+    self.load()
+  File "/usr/local/lib/python3.8/dist-packages/PIL/ImageFile.py", line 280, in load
+    raise OSError(msg) from e
+OSError: image file is truncated
+2025-12-28 19:45:39 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 19:45:39] "[35m[1mPOST /score HTTP/1.1[0m" 500 -
+2025-12-28 19:45:42 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A magic forest with glowing mushrooms and little lights, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-4_512x512.png
+2025-12-28 19:45:42 - __main__ - ERROR - [SCORE] 处理请求时发生错误: image file is truncated
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.8/dist-packages/PIL/ImageFile.py", line 273, in load
+    s = read(self.decodermaxblock)
+  File "/usr/local/lib/python3.8/dist-packages/PIL/PngImagePlugin.py", line 962, in load_read
+    cid, pos, length = self.png.read()
+  File "/usr/local/lib/python3.8/dist-packages/PIL/PngImagePlugin.py", line 172, in read
+    length = i32(s)
+  File "/usr/local/lib/python3.8/dist-packages/PIL/_binary.py", line 95, in i32be
+    return unpack_from(">I", c, o)[0]
+struct.error: unpack_from requires a buffer of at least 4 bytes for unpacking 4 bytes at offset 0 (actual buffer size is 0)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "./http_service.py", line 85, in score
+    score_result = service.score(prompt, image_path)
+  File "/home/infer/liuyijun/test_reward_model/TestRewardModel/model_service.py", line 160, in score
+    scores = self._model.score(prompt, image_path)
+  File "/usr/local/lib/python3.8/dist-packages/ImageReward/ImageReward.py", line 106, in score
+    _, rewards = self.inference_rank(prompt, image)
+  File "/usr/local/lib/python3.8/dist-packages/ImageReward/ImageReward.py", line 161, in inference_rank
+    image = self.preprocess(pil_image).unsqueeze(0).to(self.device)
+  File "/usr/local/lib/python3.8/dist-packages/torchvision/transforms/transforms.py", line 95, in __call__
+    img = t(img)
+  File "/usr/local/lib/python3.8/dist-packages/torch/nn/modules/module.py", line 1501, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.8/dist-packages/torchvision/transforms/transforms.py", line 336, in forward
+    return F.resize(img, self.size, self.interpolation, self.max_size, self.antialias)
+  File "/usr/local/lib/python3.8/dist-packages/torchvision/transforms/functional.py", line 469, in resize
+    return F_pil.resize(img, size=output_size, interpolation=pil_interpolation)
+  File "/usr/local/lib/python3.8/dist-packages/torchvision/transforms/functional_pil.py", line 251, in resize
+    return img.resize(tuple(size[::-1]), interpolation)
+  File "/usr/local/lib/python3.8/dist-packages/PIL/Image.py", line 2293, in resize
+    self.load()
+  File "/usr/local/lib/python3.8/dist-packages/PIL/ImageFile.py", line 280, in load
+    raise OSError(msg) from e
+OSError: image file is truncated
+2025-12-28 19:45:42 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 19:45:42] "[35m[1mPOST /score HTTP/1.1[0m" 500 -
+2025-12-28 19:45:45 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: An old train crossing a bridge over a deep valley, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-6_512x512.png
+2025-12-28 19:45:45 - __main__ - ERROR - [SCORE] 处理请求时发生错误: image file is truncated
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.8/dist-packages/PIL/ImageFile.py", line 273, in load
+    s = read(self.decodermaxblock)
+  File "/usr/local/lib/python3.8/dist-packages/PIL/PngImagePlugin.py", line 962, in load_read
+    cid, pos, length = self.png.read()
+  File "/usr/local/lib/python3.8/dist-packages/PIL/PngImagePlugin.py", line 172, in read
+    length = i32(s)
+  File "/usr/local/lib/python3.8/dist-packages/PIL/_binary.py", line 95, in i32be
+    return unpack_from(">I", c, o)[0]
+struct.error: unpack_from requires a buffer of at least 4 bytes for unpacking 4 bytes at offset 0 (actual buffer size is 0)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "./http_service.py", line 85, in score
+    score_result = service.score(prompt, image_path)
+  File "/home/infer/liuyijun/test_reward_model/TestRewardModel/model_service.py", line 160, in score
+    scores = self._model.score(prompt, image_path)
+  File "/usr/local/lib/python3.8/dist-packages/ImageReward/ImageReward.py", line 106, in score
+    _, rewards = self.inference_rank(prompt, image)
+  File "/usr/local/lib/python3.8/dist-packages/ImageReward/ImageReward.py", line 161, in inference_rank
+    image = self.preprocess(pil_image).unsqueeze(0).to(self.device)
+  File "/usr/local/lib/python3.8/dist-packages/torchvision/transforms/transforms.py", line 95, in __call__
+    img = t(img)
+  File "/usr/local/lib/python3.8/dist-packages/torch/nn/modules/module.py", line 1501, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.8/dist-packages/torchvision/transforms/transforms.py", line 336, in forward
+    return F.resize(img, self.size, self.interpolation, self.max_size, self.antialias)
+  File "/usr/local/lib/python3.8/dist-packages/torchvision/transforms/functional.py", line 469, in resize
+    return F_pil.resize(img, size=output_size, interpolation=pil_interpolation)
+  File "/usr/local/lib/python3.8/dist-packages/torchvision/transforms/functional_pil.py", line 251, in resize
+    return img.resize(tuple(size[::-1]), interpolation)
+  File "/usr/local/lib/python3.8/dist-packages/PIL/Image.py", line 2293, in resize
+    self.load()
+  File "/usr/local/lib/python3.8/dist-packages/PIL/ImageFile.py", line 280, in load
+    raise OSError(msg) from e
+OSError: image file is truncated
+2025-12-28 19:45:45 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 19:45:45] "[35m[1mPOST /score HTTP/1.1[0m" 500 -
+2025-12-28 19:45:45 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A busy street market in Asia with people selling food, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-9_512x512.png
+2025-12-28 19:45:45 - __main__ - ERROR - [SCORE] 处理请求时发生错误: image file is truncated
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.8/dist-packages/PIL/ImageFile.py", line 273, in load
+    s = read(self.decodermaxblock)
+  File "/usr/local/lib/python3.8/dist-packages/PIL/PngImagePlugin.py", line 962, in load_read
+    cid, pos, length = self.png.read()
+  File "/usr/local/lib/python3.8/dist-packages/PIL/PngImagePlugin.py", line 172, in read
+    length = i32(s)
+  File "/usr/local/lib/python3.8/dist-packages/PIL/_binary.py", line 95, in i32be
+    return unpack_from(">I", c, o)[0]
+struct.error: unpack_from requires a buffer of at least 4 bytes for unpacking 4 bytes at offset 0 (actual buffer size is 0)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "./http_service.py", line 85, in score
+    score_result = service.score(prompt, image_path)
+  File "/home/infer/liuyijun/test_reward_model/TestRewardModel/model_service.py", line 160, in score
+    scores = self._model.score(prompt, image_path)
+  File "/usr/local/lib/python3.8/dist-packages/ImageReward/ImageReward.py", line 106, in score
+    _, rewards = self.inference_rank(prompt, image)
+  File "/usr/local/lib/python3.8/dist-packages/ImageReward/ImageReward.py", line 161, in inference_rank
+    image = self.preprocess(pil_image).unsqueeze(0).to(self.device)
+  File "/usr/local/lib/python3.8/dist-packages/torchvision/transforms/transforms.py", line 95, in __call__
+    img = t(img)
+  File "/usr/local/lib/python3.8/dist-packages/torch/nn/modules/module.py", line 1501, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.8/dist-packages/torchvision/transforms/transforms.py", line 336, in forward
+    return F.resize(img, self.size, self.interpolation, self.max_size, self.antialias)
+  File "/usr/local/lib/python3.8/dist-packages/torchvision/transforms/functional.py", line 469, in resize
+    return F_pil.resize(img, size=output_size, interpolation=pil_interpolation)
+  File "/usr/local/lib/python3.8/dist-packages/torchvision/transforms/functional_pil.py", line 251, in resize
+    return img.resize(tuple(size[::-1]), interpolation)
+  File "/usr/local/lib/python3.8/dist-packages/PIL/Image.py", line 2293, in resize
+    self.load()
+  File "/usr/local/lib/python3.8/dist-packages/PIL/ImageFile.py", line 280, in load
+    raise OSError(msg) from e
+OSError: image file is truncated
+2025-12-28 19:45:45 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 19:45:45] "[35m[1mPOST /score HTTP/1.1[0m" 500 -
+2025-12-28 19:45:49 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A castle on a hilltop surrounded by clouds, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-8_512x512.png
+2025-12-28 19:45:49 - __main__ - ERROR - [SCORE] 处理请求时发生错误: image file is truncated
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.8/dist-packages/PIL/ImageFile.py", line 273, in load
+    s = read(self.decodermaxblock)
+  File "/usr/local/lib/python3.8/dist-packages/PIL/PngImagePlugin.py", line 962, in load_read
+    cid, pos, length = self.png.read()
+  File "/usr/local/lib/python3.8/dist-packages/PIL/PngImagePlugin.py", line 172, in read
+    length = i32(s)
+  File "/usr/local/lib/python3.8/dist-packages/PIL/_binary.py", line 95, in i32be
+    return unpack_from(">I", c, o)[0]
+struct.error: unpack_from requires a buffer of at least 4 bytes for unpacking 4 bytes at offset 0 (actual buffer size is 0)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "./http_service.py", line 85, in score
+    score_result = service.score(prompt, image_path)
+  File "/home/infer/liuyijun/test_reward_model/TestRewardModel/model_service.py", line 160, in score
+    scores = self._model.score(prompt, image_path)
+  File "/usr/local/lib/python3.8/dist-packages/ImageReward/ImageReward.py", line 106, in score
+    _, rewards = self.inference_rank(prompt, image)
+  File "/usr/local/lib/python3.8/dist-packages/ImageReward/ImageReward.py", line 161, in inference_rank
+    image = self.preprocess(pil_image).unsqueeze(0).to(self.device)
+  File "/usr/local/lib/python3.8/dist-packages/torchvision/transforms/transforms.py", line 95, in __call__
+    img = t(img)
+  File "/usr/local/lib/python3.8/dist-packages/torch/nn/modules/module.py", line 1501, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.8/dist-packages/torchvision/transforms/transforms.py", line 336, in forward
+    return F.resize(img, self.size, self.interpolation, self.max_size, self.antialias)
+  File "/usr/local/lib/python3.8/dist-packages/torchvision/transforms/functional.py", line 469, in resize
+    return F_pil.resize(img, size=output_size, interpolation=pil_interpolation)
+  File "/usr/local/lib/python3.8/dist-packages/torchvision/transforms/functional_pil.py", line 251, in resize
+    return img.resize(tuple(size[::-1]), interpolation)
+  File "/usr/local/lib/python3.8/dist-packages/PIL/Image.py", line 2293, in resize
+    self.load()
+  File "/usr/local/lib/python3.8/dist-packages/PIL/ImageFile.py", line 280, in load
+    raise OSError(msg) from e
+OSError: image file is truncated
+2025-12-28 19:45:49 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 19:45:49] "[35m[1mPOST /score HTTP/1.1[0m" 500 -
+2025-12-28 19:51:20 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A grand mountain range at sunset with bright colors in the sky, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-0_512x512.png
+2025-12-28 19:51:20 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-0_512x512.png, 评分: -0.0358, 耗时: 0.0609秒
+2025-12-28 19:51:20 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 19:51:20] "POST /score HTTP/1.1" 200 -
+2025-12-28 19:51:25 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A quiet Japanese garden with cherry trees and a fish pond, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-1_512x512.png
+2025-12-28 19:51:25 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-1_512x512.png, 评分: 0.0383, 耗时: 0.0541秒
+2025-12-28 19:51:25 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 19:51:25] "POST /score HTTP/1.1" 200 -
+2025-12-28 19:51:26 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A future city with neon lights and flying cars, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-2_512x512.png
+2025-12-28 19:51:26 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-2_512x512.png, 评分: 1.5068, 耗时: 0.0502秒
+2025-12-28 19:51:26 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 19:51:26] "POST /score HTTP/1.1" 200 -
+2025-12-28 19:51:26 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A warm coffee shop with yellow lights and bookshelves, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-3_512x512.png
+2025-12-28 19:51:26 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-3_512x512.png, 评分: -1.5555, 耗时: 0.0584秒
+2025-12-28 19:51:26 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 19:51:26] "POST /score HTTP/1.1" 200 -
+2025-12-28 19:51:31 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: Colorful fish swimming in a coral reef under the sea, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-5_512x512.png
+2025-12-28 19:51:31 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-5_512x512.png, 评分: 0.5669, 耗时: 0.0546秒
+2025-12-28 19:51:31 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 19:51:31] "POST /score HTTP/1.1" 200 -
+2025-12-28 19:51:32 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A modern simple apartment with big windows, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-7_512x512.png
+2025-12-28 19:51:32 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-7_512x512.png, 评分: -0.9457, 耗时: 0.0585秒
+2025-12-28 19:51:32 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 19:51:32] "POST /score HTTP/1.1" 200 -
+2025-12-28 19:51:32 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A busy street market in Asia with people selling food, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-9_512x512.png
+2025-12-28 19:51:32 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-9_512x512.png, 评分: -1.0223, 耗时: 0.0516秒
+2025-12-28 19:51:32 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 19:51:32] "POST /score HTTP/1.1" 200 -
+2025-12-28 19:51:32 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A magic forest with glowing mushrooms and little lights, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-4_512x512.png
+2025-12-28 19:51:32 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-4_512x512.png, 评分: 0.6365, 耗时: 0.0511秒
+2025-12-28 19:51:32 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 19:51:32] "POST /score HTTP/1.1" 200 -
+2025-12-28 19:51:34 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: An old train crossing a bridge over a deep valley, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-6_512x512.png
+2025-12-28 19:51:34 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-6_512x512.png, 评分: 1.0355, 耗时: 0.0498秒
+2025-12-28 19:51:34 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 19:51:34] "POST /score HTTP/1.1" 200 -
+2025-12-28 19:51:35 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A castle on a hilltop surrounded by clouds, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-8_512x512.png
+2025-12-28 19:51:35 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-8_512x512.png, 评分: 1.3951, 耗时: 0.0577秒
+2025-12-28 19:51:35 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 19:51:35] "POST /score HTTP/1.1" 200 -
+2025-12-28 19:56:59 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A grand mountain range at sunset with bright colors in the sky, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-0_512x512.png
+2025-12-28 19:56:59 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-0_512x512.png, 评分: -0.8172, 耗时: 0.0826秒
+2025-12-28 19:56:59 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 19:56:59] "POST /score HTTP/1.1" 200 -
+2025-12-28 19:57:07 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A grand mountain range at sunset with bright colors in the sky, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-task-0_512x512_retry_512x512.png
+2025-12-28 19:57:07 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-task-0_512x512_retry_512x512.png, 评分: 1.3825, 耗时: 0.0540秒
+2025-12-28 19:57:07 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 19:57:07] "POST /score HTTP/1.1" 200 -
+2025-12-28 19:57:08 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A quiet Japanese garden with cherry trees and a fish pond, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-1_512x512.png
+2025-12-28 19:57:08 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-1_512x512.png, 评分: 0.0383, 耗时: 0.0666秒
+2025-12-28 19:57:08 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 19:57:08] "POST /score HTTP/1.1" 200 -
+2025-12-28 19:57:09 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A future city with neon lights and flying cars, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-2_512x512.png
+2025-12-28 19:57:09 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-2_512x512.png, 评分: 0.1128, 耗时: 0.0699秒
+2025-12-28 19:57:09 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 19:57:09] "POST /score HTTP/1.1" 200 -
+2025-12-28 19:57:13 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A warm coffee shop with yellow lights and bookshelves, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-3_512x512.png
+2025-12-28 19:57:13 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-3_512x512.png, 评分: -1.4134, 耗时: 0.0698秒
+2025-12-28 19:57:13 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 19:57:13] "POST /score HTTP/1.1" 200 -
+2025-12-28 19:57:15 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: Colorful fish swimming in a coral reef under the sea, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-5_512x512.png
+2025-12-28 19:57:16 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-5_512x512.png, 评分: 0.4229, 耗时: 0.0521秒
+2025-12-28 19:57:16 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 19:57:16] "POST /score HTTP/1.1" 200 -
+2025-12-28 19:57:17 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A modern simple apartment with big windows, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-7_512x512.png
+2025-12-28 19:57:17 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-7_512x512.png, 评分: -1.9260, 耗时: 0.0499秒
+2025-12-28 19:57:17 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 19:57:17] "POST /score HTTP/1.1" 200 -
+2025-12-28 19:57:18 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A quiet Japanese garden with cherry trees and a fish pond, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-task-1_512x512_retry_512x512.png
+2025-12-28 19:57:18 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A busy street market in Asia with people selling food, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-9_512x512.png
+2025-12-28 19:57:18 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-task-1_512x512_retry_512x512.png, 评分: 0.5730, 耗时: 0.0693秒
+2025-12-28 19:57:18 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 19:57:18] "POST /score HTTP/1.1" 200 -
+2025-12-28 19:57:18 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-9_512x512.png, 评分: -0.7393, 耗时: 0.0771秒
+2025-12-28 19:57:18 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 19:57:18] "POST /score HTTP/1.1" 200 -
+2025-12-28 19:57:21 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A magic forest with glowing mushrooms and little lights, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-4_512x512.png
+2025-12-28 19:57:22 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-4_512x512.png, 评分: 0.2343, 耗时: 0.0773秒
+2025-12-28 19:57:22 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 19:57:22] "POST /score HTTP/1.1" 200 -
+2025-12-28 19:57:23 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A future city with neon lights and flying cars, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-task-2_512x512_retry_512x512.png
+2025-12-28 19:57:23 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-task-2_512x512_retry_512x512.png, 评分: 1.7303, 耗时: 0.0552秒
+2025-12-28 19:57:23 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 19:57:23] "POST /score HTTP/1.1" 200 -
+2025-12-28 19:57:24 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: An old train crossing a bridge over a deep valley, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-6_512x512.png
+2025-12-28 19:57:24 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-6_512x512.png, 评分: 0.9173, 耗时: 0.0513秒
+2025-12-28 19:57:24 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 19:57:24] "POST /score HTTP/1.1" 200 -
+2025-12-28 19:57:25 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A castle on a hilltop surrounded by clouds, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-8_512x512.png
+2025-12-28 19:57:25 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-8_512x512.png, 评分: 1.4722, 耗时: 0.0698秒
+2025-12-28 19:57:25 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 19:57:25] "POST /score HTTP/1.1" 200 -
+2025-12-28 19:57:29 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A warm coffee shop with yellow lights and bookshelves, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-task-3_512x512_retry_512x512.png
+2025-12-28 19:57:29 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-task-3_512x512_retry_512x512.png, 评分: -0.1109, 耗时: 0.0520秒
+2025-12-28 19:57:29 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 19:57:29] "POST /score HTTP/1.1" 200 -
+2025-12-28 19:57:37 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: Colorful fish swimming in a coral reef under the sea, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-task-5_512x512_retry_512x512.png
+2025-12-28 19:57:37 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-task-5_512x512_retry_512x512.png, 评分: 0.9061, 耗时: 0.0604秒
+2025-12-28 19:57:37 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 19:57:37] "POST /score HTTP/1.1" 200 -
+2025-12-28 19:57:42 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A modern simple apartment with big windows, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-task-7_512x512_retry_512x512.png
+2025-12-28 19:57:42 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-task-7_512x512_retry_512x512.png, 评分: -0.2055, 耗时: 0.0528秒
+2025-12-28 19:57:42 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 19:57:42] "POST /score HTTP/1.1" 200 -
+2025-12-28 19:57:50 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A quiet Japanese garden with cherry trees and a fish pond, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-task-task-1_512x512_retry_512x512_retry_512x512.png
+2025-12-28 19:57:50 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-task-task-1_512x512_retry_512x512_retry_512x512.png, 评分: 0.3258, 耗时: 0.0530秒
+2025-12-28 19:57:50 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 19:57:50] "POST /score HTTP/1.1" 200 -
+2025-12-28 19:57:57 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A busy street market in Asia with people selling food, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-task-9_512x512_retry_512x512.png
+2025-12-28 19:57:57 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-task-9_512x512_retry_512x512.png, 评分: 0.7218, 耗时: 0.0550秒
+2025-12-28 19:57:57 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 19:57:57] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:00:22 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A grand mountain range at sunset with bright colors in the sky, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-0_512x512.png
+2025-12-28 21:00:22 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-0_512x512.png, 评分: -0.6654, 耗时: 0.0519秒
+2025-12-28 21:00:22 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:00:22] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:09:39 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A grand mountain range at sunset with bright colors in the sky, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-0_512x512.png
+2025-12-28 21:09:39 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-0_512x512.png, 评分: -0.0358, 耗时: 0.0834秒
+2025-12-28 21:09:39 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:09:39] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:09:43 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A quiet Japanese garden with cherry trees and a fish pond, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-1_512x512.png
+2025-12-28 21:09:43 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-1_512x512.png, 评分: -0.3489, 耗时: 0.0589秒
+2025-12-28 21:09:43 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:09:43] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:09:44 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A grand mountain range at sunset with bright colors in the sky, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-task-0_512x512_retry_512x512.png
+2025-12-28 21:09:44 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-task-0_512x512_retry_512x512.png, 评分: 1.3825, 耗时: 0.0569秒
+2025-12-28 21:09:44 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:09:44] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:09:47 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A future city with neon lights and flying cars, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-2_512x512.png
+2025-12-28 21:09:47 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-2_512x512.png, 评分: 1.4420, 耗时: 0.0690秒
+2025-12-28 21:09:47 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:09:47] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:09:50 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A magic forest with glowing mushrooms and little lights, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-4_512x512.png
+2025-12-28 21:09:50 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-4_512x512.png, 评分: 0.5985, 耗时: 0.0791秒
+2025-12-28 21:09:50 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:09:50] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:09:51 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: An old train crossing a bridge over a deep valley, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-6_512x512.png
+2025-12-28 21:09:51 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-6_512x512.png, 评分: 0.9173, 耗时: 0.0558秒
+2025-12-28 21:09:51 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:09:51] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:09:52 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A warm coffee shop with yellow lights and bookshelves, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-3_512x512.png
+2025-12-28 21:09:52 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-3_512x512.png, 评分: -0.9559, 耗时: 0.0546秒
+2025-12-28 21:09:52 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:09:52] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:09:53 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A quiet Japanese garden with cherry trees and a fish pond, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-task-1_512x512_retry_512x512.png
+2025-12-28 21:09:53 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-task-1_512x512_retry_512x512.png, 评分: 0.5730, 耗时: 0.0574秒
+2025-12-28 21:09:53 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:09:53] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:09:54 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: Colorful fish swimming in a coral reef under the sea, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-5_512x512.png
+2025-12-28 21:09:54 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-5_512x512.png, 评分: 0.4229, 耗时: 0.0545秒
+2025-12-28 21:09:54 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:09:54] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:09:57 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A castle on a hilltop surrounded by clouds, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-8_512x512.png
+2025-12-28 21:09:57 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-8_512x512.png, 评分: 1.4722, 耗时: 0.0723秒
+2025-12-28 21:09:57 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:09:57] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:09:57 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A modern simple apartment with big windows, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-7_512x512.png
+2025-12-28 21:09:57 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-7_512x512.png, 评分: -0.6814, 耗时: 0.0757秒
+2025-12-28 21:09:57 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:09:57] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:10:01 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A busy street market in Asia with people selling food, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-9_512x512.png
+2025-12-28 21:10:01 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-9_512x512.png, 评分: -0.8614, 耗时: 0.0722秒
+2025-12-28 21:10:01 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:10:01] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:10:07 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A magic forest with glowing mushrooms and little lights, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-task-4_512x512_retry_512x512.png
+2025-12-28 21:10:07 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-task-4_512x512_retry_512x512.png, 评分: 1.2002, 耗时: 0.0537秒
+2025-12-28 21:10:07 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:10:07] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:10:11 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A warm coffee shop with yellow lights and bookshelves, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-task-3_512x512_retry_512x512.png
+2025-12-28 21:10:11 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-task-3_512x512_retry_512x512.png, 评分: -0.0528, 耗时: 0.0670秒
+2025-12-28 21:10:11 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:10:11] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:10:17 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A quiet Japanese garden with cherry trees and a fish pond, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-task-task-1_512x512_retry_512x512_retry_512x512.png
+2025-12-28 21:10:17 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-task-task-1_512x512_retry_512x512_retry_512x512.png, 评分: 0.7354, 耗时: 0.0539秒
+2025-12-28 21:10:17 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:10:17] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:10:20 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: Colorful fish swimming in a coral reef under the sea, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-task-5_512x512_retry_512x512.png
+2025-12-28 21:10:20 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-task-5_512x512_retry_512x512.png, 评分: 0.9061, 耗时: 0.0521秒
+2025-12-28 21:10:20 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:10:20] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:10:29 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A modern simple apartment with big windows, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-task-7_512x512_retry_512x512.png
+2025-12-28 21:10:29 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-task-7_512x512_retry_512x512.png, 评分: -0.1436, 耗时: 0.0551秒
+2025-12-28 21:10:29 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:10:29] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:10:32 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A busy street market in Asia with people selling food, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-task-9_512x512_retry_512x512.png
+2025-12-28 21:10:32 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-task-9_512x512_retry_512x512.png, 评分: 0.7218, 耗时: 0.0866秒
+2025-12-28 21:10:32 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:10:32] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:10:41 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A warm coffee shop with yellow lights and bookshelves, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-task-task-3_512x512_retry_512x512_retry_512x512.png
+2025-12-28 21:10:41 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-task-task-3_512x512_retry_512x512_retry_512x512.png, 评分: 0.1080, 耗时: 0.0576秒
+2025-12-28 21:10:41 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:10:41] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:10:46 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A modern simple apartment with big windows, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-task-task-7_512x512_retry_512x512_retry_512x512.png
+2025-12-28 21:10:46 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-task-task-7_512x512_retry_512x512_retry_512x512.png, 评分: -0.0731, 耗时: 0.0606秒
+2025-12-28 21:10:46 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:10:46] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:10:55 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A warm coffee shop with yellow lights and bookshelves, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-task-task-task-3_512x512_retry_512x512_retry_512x512_retry_512x512.png
+2025-12-28 21:10:55 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-task-task-task-3_512x512_retry_512x512_retry_512x512_retry_512x512.png, 评分: -0.3241, 耗时: 0.0505秒
+2025-12-28 21:10:55 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:10:55] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:11:00 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A modern simple apartment with big windows, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-task-task-task-7_512x512_retry_512x512_retry_512x512_retry_512x512.png
+2025-12-28 21:11:00 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-task-task-task-7_512x512_retry_512x512_retry_512x512_retry_512x512.png, 评分: -0.2798, 耗时: 0.0502秒
+2025-12-28 21:11:00 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:11:00] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:11:05 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A warm coffee shop with yellow lights and bookshelves, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-task-task-task-task-3_512x512_retry_512x512_retry_512x512_retry_512x512_retry_512x512.png
+2025-12-28 21:11:05 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-task-task-task-task-3_512x512_retry_512x512_retry_512x512_retry_512x512_retry_512x512.png, 评分: 0.3842, 耗时: 0.0686秒
+2025-12-28 21:11:05 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:11:05] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:14:27 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A grand mountain range at sunset with bright colors in the sky, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-0_512x512.png
+2025-12-28 21:14:27 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-0_512x512.png, 评分: -1.0981, 耗时: 0.0552秒
+2025-12-28 21:14:27 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:14:27] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:14:30 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A grand mountain range at sunset with bright colors in the sky, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-task-0_512x512_retry_512x512.png
+2025-12-28 21:14:31 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-task-0_512x512_retry_512x512.png, 评分: 1.4926, 耗时: 0.0673秒
+2025-12-28 21:14:31 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:14:31] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:14:31 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A quiet Japanese garden with cherry trees and a fish pond, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-1_512x512.png
+2025-12-28 21:14:32 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-1_512x512.png, 评分: 0.3537, 耗时: 0.0579秒
+2025-12-28 21:14:32 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:14:32] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:14:36 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A future city with neon lights and flying cars, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-2_512x512.png
+2025-12-28 21:14:36 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-2_512x512.png, 评分: 0.8511, 耗时: 0.0555秒
+2025-12-28 21:14:36 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:14:36] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:14:39 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A warm coffee shop with yellow lights and bookshelves, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-3_512x512.png
+2025-12-28 21:14:39 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-3_512x512.png, 评分: -1.4179, 耗时: 0.0526秒
+2025-12-28 21:14:39 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:14:39] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:14:41 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A quiet Japanese garden with cherry trees and a fish pond, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-task-1_512x512_retry_512x512.png
+2025-12-28 21:14:41 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-task-1_512x512_retry_512x512.png, 评分: 0.5402, 耗时: 0.0925秒
+2025-12-28 21:14:41 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:14:41] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:14:42 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A modern simple apartment with big windows, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-7_512x512.png
+2025-12-28 21:14:42 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-7_512x512.png, 评分: -1.3254, 耗时: 0.0849秒
+2025-12-28 21:14:42 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:14:42] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:14:45 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A magic forest with glowing mushrooms and little lights, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-4_512x512.png
+2025-12-28 21:14:45 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-4_512x512.png, 评分: 0.2343, 耗时: 0.0545秒
+2025-12-28 21:14:45 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:14:45] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:14:46 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A warm coffee shop with yellow lights and bookshelves, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-task-3_512x512_retry_512x512.png
+2025-12-28 21:14:46 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-task-3_512x512_retry_512x512.png, 评分: -0.0528, 耗时: 0.0625秒
+2025-12-28 21:14:46 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:14:46] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:14:47 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: Colorful fish swimming in a coral reef under the sea, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-5_512x512.png
+2025-12-28 21:14:47 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-5_512x512.png, 评分: 0.4315, 耗时: 0.0665秒
+2025-12-28 21:14:47 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:14:47] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:14:49 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A modern simple apartment with big windows, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-task-7_512x512_retry_512x512.png
+2025-12-28 21:14:49 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-task-7_512x512_retry_512x512.png, 评分: -0.1436, 耗时: 0.0567秒
+2025-12-28 21:14:49 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:14:49] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:14:51 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: An old train crossing a bridge over a deep valley, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-6_512x512.png
+2025-12-28 21:14:51 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-6_512x512.png, 评分: 0.4548, 耗时: 0.0714秒
+2025-12-28 21:14:51 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:14:51] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:14:53 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A busy street market in Asia with people selling food, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-9_512x512.png
+2025-12-28 21:14:53 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-9_512x512.png, 评分: -0.8618, 耗时: 0.0560秒
+2025-12-28 21:14:53 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:14:53] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:14:55 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A magic forest with glowing mushrooms and little lights, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-task-4_512x512_retry_512x512.png
+2025-12-28 21:14:55 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-task-4_512x512_retry_512x512.png, 评分: 1.2002, 耗时: 0.0856秒
+2025-12-28 21:14:55 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:14:55] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:14:55 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: Colorful fish swimming in a coral reef under the sea, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-task-5_512x512_retry_512x512.png
+2025-12-28 21:14:55 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-task-5_512x512_retry_512x512.png, 评分: 0.7622, 耗时: 0.0551秒
+2025-12-28 21:14:55 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:14:55] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:14:56 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A castle on a hilltop surrounded by clouds, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-8_512x512.png
+2025-12-28 21:14:56 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-8_512x512.png, 评分: 1.4833, 耗时: 0.0558秒
+2025-12-28 21:14:56 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:14:56] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:15:04 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: An old train crossing a bridge over a deep valley, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-task-6_512x512_retry_512x512.png
+2025-12-28 21:15:04 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-task-6_512x512_retry_512x512.png, 评分: 0.5895, 耗时: 0.0971秒
+2025-12-28 21:15:04 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:15:04] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:15:08 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A busy street market in Asia with people selling food, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-task-9_512x512_retry_512x512.png
+2025-12-28 21:15:08 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-task-9_512x512_retry_512x512.png, 评分: 0.8599, 耗时: 0.0675秒
+2025-12-28 21:15:08 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:15:08] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:26:00 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A grand mountain range at sunset with bright colors in the sky, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-0_512x512.png
+2025-12-28 21:26:00 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-0_512x512.png, 评分: -0.1597, 耗时: 0.0537秒
+2025-12-28 21:26:00 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:26:00] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:26:05 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A quiet Japanese garden with cherry trees and a fish pond, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-1_512x512.png
+2025-12-28 21:26:05 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-1_512x512.png, 评分: 0.6536, 耗时: 0.0548秒
+2025-12-28 21:26:05 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:26:05] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:26:07 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A future city with neon lights and flying cars, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-2_512x512.png
+2025-12-28 21:26:07 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-2_512x512.png, 评分: 1.6421, 耗时: 0.0566秒
+2025-12-28 21:26:07 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:26:07] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:26:08 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A grand mountain range at sunset with bright colors in the sky, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-task-0_512x512_retry_512x512.png
+2025-12-28 21:26:08 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-task-0_512x512_retry_512x512.png, 评分: 1.4504, 耗时: 0.0549秒
+2025-12-28 21:26:08 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:26:08] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:26:09 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A warm coffee shop with yellow lights and bookshelves, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-3_512x512.png
+2025-12-28 21:26:09 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-3_512x512.png, 评分: -2.0715, 耗时: 0.0596秒
+2025-12-28 21:26:09 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:26:09] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:26:11 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: Colorful fish swimming in a coral reef under the sea, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-5_512x512.png
+2025-12-28 21:26:11 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-5_512x512.png, 评分: 0.4377, 耗时: 0.0541秒
+2025-12-28 21:26:11 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:26:11] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:26:13 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A quiet Japanese garden with cherry trees and a fish pond, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-task-1_512x512_retry_512x512.png
+2025-12-28 21:26:13 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-task-1_512x512_retry_512x512.png, 评分: 0.6211, 耗时: 0.0564秒
+2025-12-28 21:26:13 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:26:13] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:26:15 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A modern simple apartment with big windows, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-7_512x512.png
+2025-12-28 21:26:15 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-7_512x512.png, 评分: -1.0345, 耗时: 0.0509秒
+2025-12-28 21:26:15 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:26:15] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:26:19 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A busy street market in Asia with people selling food, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-9_512x512.png
+2025-12-28 21:26:19 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-9_512x512.png, 评分: -1.3718, 耗时: 0.0528秒
+2025-12-28 21:26:19 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:26:19] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:26:22 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A warm coffee shop with yellow lights and bookshelves, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-task-3_512x512_retry_512x512.png
+2025-12-28 21:26:22 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-task-3_512x512_retry_512x512.png, 评分: 0.3295, 耗时: 0.0532秒
+2025-12-28 21:26:22 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:26:22] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:26:22 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A magic forest with glowing mushrooms and little lights, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-4_512x512.png
+2025-12-28 21:26:22 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-4_512x512.png, 评分: -0.0786, 耗时: 0.0503秒
+2025-12-28 21:26:22 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:26:22] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:26:25 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: An old train crossing a bridge over a deep valley, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-6_512x512.png
+2025-12-28 21:26:26 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-6_512x512.png, 评分: 0.6256, 耗时: 0.0531秒
+2025-12-28 21:26:26 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:26:26] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:26:26 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: Colorful fish swimming in a coral reef under the sea, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-task-5_512x512_retry_512x512.png
+2025-12-28 21:26:26 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-task-5_512x512_retry_512x512.png, 评分: 0.6502, 耗时: 0.0547秒
+2025-12-28 21:26:26 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:26:26] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:26:28 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A castle on a hilltop surrounded by clouds, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-8_512x512.png
+2025-12-28 21:26:28 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-8_512x512.png, 评分: 1.5949, 耗时: 0.0514秒
+2025-12-28 21:26:28 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:26:28] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:26:30 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A modern simple apartment with big windows, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-task-7_512x512_retry_512x512.png
+2025-12-28 21:26:30 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-task-7_512x512_retry_512x512.png, 评分: -0.2700, 耗时: 0.0548秒
+2025-12-28 21:26:30 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:26:30] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:26:34 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A busy street market in Asia with people selling food, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-task-9_512x512_retry_512x512.png
+2025-12-28 21:26:34 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-task-9_512x512_retry_512x512.png, 评分: 0.4417, 耗时: 0.0535秒
+2025-12-28 21:26:34 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:26:34] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:26:38 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A magic forest with glowing mushrooms and little lights, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-task-4_512x512_retry_512x512.png
+2025-12-28 21:26:39 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-task-4_512x512_retry_512x512.png, 评分: 1.1873, 耗时: 0.0830秒
+2025-12-28 21:26:39 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:26:39] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:26:42 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: An old train crossing a bridge over a deep valley, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-task-6_512x512_retry_512x512.png
+2025-12-28 21:26:42 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-task-6_512x512_retry_512x512.png, 评分: 0.7329, 耗时: 0.0537秒
+2025-12-28 21:26:42 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:26:42] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:28:22 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A grand mountain range at sunset with bright colors in the sky, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-0_512x512.png
+2025-12-28 21:28:22 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-0_512x512.png, 评分: -0.7397, 耗时: 0.0554秒
+2025-12-28 21:28:22 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:28:22] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:28:26 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A quiet Japanese garden with cherry trees and a fish pond, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-1_512x512.png
+2025-12-28 21:28:26 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-1_512x512.png, 评分: 0.4120, 耗时: 0.0571秒
+2025-12-28 21:28:26 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:28:26] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:28:28 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A grand mountain range at sunset with bright colors in the sky, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-task-0_512x512_retry_512x512.png
+2025-12-28 21:28:28 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-task-0_512x512_retry_512x512.png, 评分: 0.7639, 耗时: 0.0505秒
+2025-12-28 21:28:28 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:28:28] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:28:28 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A quiet Japanese garden with cherry trees and a fish pond, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-task-1_512x512_retry_512x512.png
+2025-12-28 21:28:28 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-task-1_512x512_retry_512x512.png, 评分: 0.6211, 耗时: 0.0534秒
+2025-12-28 21:28:28 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:28:28] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:28:28 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A future city with neon lights and flying cars, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-2_512x512.png
+2025-12-28 21:28:29 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-2_512x512.png, 评分: 1.3407, 耗时: 0.0508秒
+2025-12-28 21:28:29 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:28:29] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:28:31 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A warm coffee shop with yellow lights and bookshelves, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-3_512x512.png
+2025-12-28 21:28:31 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-3_512x512.png, 评分: -2.0715, 耗时: 0.0717秒
+2025-12-28 21:28:31 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:28:31] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:28:33 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A warm coffee shop with yellow lights and bookshelves, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-task-3_512x512_retry_512x512.png
+2025-12-28 21:28:33 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-task-3_512x512_retry_512x512.png, 评分: 0.3295, 耗时: 0.0539秒
+2025-12-28 21:28:33 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:28:33] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:28:34 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A modern simple apartment with big windows, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-7_512x512.png
+2025-12-28 21:28:34 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-7_512x512.png, 评分: -1.0788, 耗时: 0.0512秒
+2025-12-28 21:28:34 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:28:34] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:28:37 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A magic forest with glowing mushrooms and little lights, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-4_512x512.png
+2025-12-28 21:28:37 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-4_512x512.png, 评分: 0.3093, 耗时: 0.0544秒
+2025-12-28 21:28:37 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:28:37] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:28:39 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A modern simple apartment with big windows, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-task-7_512x512_retry_512x512.png
+2025-12-28 21:28:39 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-task-7_512x512_retry_512x512.png, 评分: -0.2700, 耗时: 0.0764秒
+2025-12-28 21:28:39 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:28:39] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:28:40 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: Colorful fish swimming in a coral reef under the sea, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-5_512x512.png
+2025-12-28 21:28:40 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-5_512x512.png, 评分: 0.3709, 耗时: 0.0728秒
+2025-12-28 21:28:40 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:28:40] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:28:41 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: An old train crossing a bridge over a deep valley, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-6_512x512.png
+2025-12-28 21:28:41 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-6_512x512.png, 评分: 0.6256, 耗时: 0.0660秒
+2025-12-28 21:28:41 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:28:41] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:28:44 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A magic forest with glowing mushrooms and little lights, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-task-4_512x512_retry_512x512.png
+2025-12-28 21:28:44 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-task-4_512x512_retry_512x512.png, 评分: 0.9386, 耗时: 0.0575秒
+2025-12-28 21:28:44 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:28:44] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:28:45 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A busy street market in Asia with people selling food, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-9_512x512.png
+2025-12-28 21:28:45 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-9_512x512.png, 评分: -1.0071, 耗时: 0.0597秒
+2025-12-28 21:28:45 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:28:45] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:28:46 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A castle on a hilltop surrounded by clouds, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-8_512x512.png
+2025-12-28 21:28:46 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-8_512x512.png, 评分: 1.5949, 耗时: 0.0515秒
+2025-12-28 21:28:46 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:28:46] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:28:50 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: Colorful fish swimming in a coral reef under the sea, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-task-5_512x512_retry_512x512.png
+2025-12-28 21:28:50 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-task-5_512x512_retry_512x512.png, 评分: 0.5109, 耗时: 0.0583秒
+2025-12-28 21:28:50 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:28:50] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:28:51 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A medieval village with cobblestone streets and lanterns at night, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-11_512x512.png
+2025-12-28 21:28:51 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-11_512x512.png, 评分: 0.8542, 耗时: 0.0622秒
+2025-12-28 21:28:51 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:28:51] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:28:53 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A vibrant festival with fireworks and people in traditional clothing, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-14_512x512.png
+2025-12-28 21:28:53 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-14_512x512.png, 评分: 1.1552, 耗时: 0.0679秒
+2025-12-28 21:28:53 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:28:53] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:28:54 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: An old train crossing a bridge over a deep valley, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-task-6_512x512_retry_512x512.png
+2025-12-28 21:28:54 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-task-6_512x512_retry_512x512.png, 评分: 0.5000, 耗时: 0.0565秒
+2025-12-28 21:28:54 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:28:54] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:28:56 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A mysterious ancient temple overgrown with jungle plants, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-16_512x512.png
+2025-12-28 21:28:56 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-16_512x512.png, 评分: 1.1911, 耗时: 0.0583秒
+2025-12-28 21:28:56 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:28:56] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:28:58 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A busy street market in Asia with people selling food, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-task-9_512x512_retry_512x512.png
+2025-12-28 21:28:58 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-task-9_512x512_retry_512x512.png, 评分: 1.0289, 耗时: 0.0557秒
+2025-12-28 21:28:58 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:28:58] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:28:59 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A giant tree with houses built into its branches in a fantasy world, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-18_512x512.png
+2025-12-28 21:28:59 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-18_512x512.png, 评分: 1.4658, 耗时: 0.1023秒
+2025-12-28 21:28:59 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:28:59] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:29:02 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A snowy forest with northern lights and a frozen river, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-10_512x512.png
+2025-12-28 21:29:02 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-10_512x512.png, 评分: 0.9867, 耗时: 0.0511秒
+2025-12-28 21:29:02 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:29:02] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:29:04 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A futuristic robot helping children in a school classroom, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-12_512x512.png
+2025-12-28 21:29:04 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-12_512x512.png, 评分: -0.7016, 耗时: 0.0496秒
+2025-12-28 21:29:04 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:29:04] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:29:07 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A tranquil lakeside cabin under a starry night sky, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-13_512x512.png
+2025-12-28 21:29:07 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-13_512x512.png, 评分: 1.3207, 耗时: 0.0676秒
+2025-12-28 21:29:07 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:29:07] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:29:08 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A ship sailing through stormy seas with massive waves, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-15_512x512.png
+2025-12-28 21:29:08 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-15_512x512.png, 评分: 1.0450, 耗时: 0.0767秒
+2025-12-28 21:29:08 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:29:08] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:29:09 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A futuristic robot helping children in a school classroom, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-task-12_512x512_retry_512x512.png
+2025-12-28 21:29:09 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-task-12_512x512_retry_512x512.png, 评分: 1.3996, 耗时: 0.1203秒
+2025-12-28 21:29:09 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:29:09] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:29:12 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A futuristic train station bustling with travelers and holograms, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-17_512x512.png
+2025-12-28 21:29:12 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-17_512x512.png, 评分: -0.1013, 耗时: 0.0539秒
+2025-12-28 21:29:12 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:29:12] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:29:14 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: An artist’s studio filled with colorful paintings and sunlight streaming in, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-19_512x512.png
+2025-12-28 21:29:15 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-19_512x512.png, 评分: -0.8624, 耗时: 0.0560秒
+2025-12-28 21:29:15 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:29:15] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:29:17 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A futuristic train station bustling with travelers and holograms, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-task-17_512x512_retry_512x512.png
+2025-12-28 21:29:18 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-task-17_512x512_retry_512x512.png, 评分: 0.2746, 耗时: 0.0512秒
+2025-12-28 21:29:18 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:29:18] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:29:21 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: An artist’s studio filled with colorful paintings and sunlight streaming in, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-task-19_512x512_retry_512x512.png
+2025-12-28 21:29:21 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-task-19_512x512_retry_512x512.png, 评分: 1.2417, 耗时: 0.0553秒
+2025-12-28 21:29:21 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:29:21] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:31:58 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A grand mountain range at sunset with bright colors in the sky, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-0_512x512.png
+2025-12-28 21:31:58 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-0_512x512.png, 评分: -0.6190, 耗时: 0.0507秒
+2025-12-28 21:31:58 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:31:58] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:32:01 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A quiet Japanese garden with cherry trees and a fish pond, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-1_512x512.png
+2025-12-28 21:32:01 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-1_512x512.png, 评分: -1.0112, 耗时: 0.0551秒
+2025-12-28 21:32:01 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:32:01] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:32:03 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A future city with neon lights and flying cars, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-2_512x512.png
+2025-12-28 21:32:03 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-2_512x512.png, 评分: 0.4557, 耗时: 0.0547秒
+2025-12-28 21:32:03 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:32:03] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:32:04 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A grand mountain range at sunset with bright colors in the sky, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-task-0_512x512_retry_512x512.png
+2025-12-28 21:32:04 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-task-0_512x512_retry_512x512.png, 评分: 1.1476, 耗时: 0.0696秒
+2025-12-28 21:32:04 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:32:04] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:32:05 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: Colorful fish swimming in a coral reef under the sea, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-5_512x512.png
+2025-12-28 21:32:06 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-5_512x512.png, 评分: 0.3720, 耗时: 0.0547秒
+2025-12-28 21:32:06 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:32:06] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:32:08 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A modern simple apartment with big windows, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-7_512x512.png
+2025-12-28 21:32:08 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-7_512x512.png, 评分: -2.0943, 耗时: 0.0533秒
+2025-12-28 21:32:08 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:32:08] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:32:09 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A quiet Japanese garden with cherry trees and a fish pond, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-task-1_512x512_retry_512x512.png
+2025-12-28 21:32:10 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-task-1_512x512_retry_512x512.png, 评分: 0.8179, 耗时: 0.0537秒
+2025-12-28 21:32:10 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:32:10] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:32:10 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A warm coffee shop with yellow lights and bookshelves, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-3_512x512.png
+2025-12-28 21:32:10 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-3_512x512.png, 评分: -2.0565, 耗时: 0.0957秒
+2025-12-28 21:32:10 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:32:10] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:32:13 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A magic forest with glowing mushrooms and little lights, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-4_512x512.png
+2025-12-28 21:32:13 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-4_512x512.png, 评分: 0.8748, 耗时: 0.0509秒
+2025-12-28 21:32:13 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:32:13] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:32:14 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A future city with neon lights and flying cars, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-task-2_512x512_retry_512x512.png
+2025-12-28 21:32:14 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-task-2_512x512_retry_512x512.png, 评分: 1.9287, 耗时: 0.0577秒
+2025-12-28 21:32:14 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:32:14] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:32:14 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: An old train crossing a bridge over a deep valley, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-6_512x512.png
+2025-12-28 21:32:14 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-6_512x512.png, 评分: 0.6425, 耗时: 0.0556秒
+2025-12-28 21:32:14 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:32:14] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:32:18 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: Colorful fish swimming in a coral reef under the sea, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-task-5_512x512_retry_512x512.png
+2025-12-28 21:32:18 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-task-5_512x512_retry_512x512.png, 评分: 0.2043, 耗时: 0.0531秒
+2025-12-28 21:32:18 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:32:18] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:32:18 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A busy street market in Asia with people selling food, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-9_512x512.png
+2025-12-28 21:32:18 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-9_512x512.png, 评分: -0.7290, 耗时: 0.0715秒
+2025-12-28 21:32:18 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:32:18] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:32:21 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A castle on a hilltop surrounded by clouds, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-8_512x512.png
+2025-12-28 21:32:21 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-8_512x512.png, 评分: 1.5239, 耗时: 0.0886秒
+2025-12-28 21:32:21 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:32:21] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:32:22 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A modern simple apartment with big windows, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-task-7_512x512_retry_512x512.png
+2025-12-28 21:32:22 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-task-7_512x512_retry_512x512.png, 评分: -0.2498, 耗时: 0.0561秒
+2025-12-28 21:32:22 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:32:22] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:32:24 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A futuristic robot helping children in a school classroom, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-12_512x512.png
+2025-12-28 21:32:24 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-12_512x512.png, 评分: 0.1782, 耗时: 0.0733秒
+2025-12-28 21:32:24 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:32:24] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:32:26 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A warm coffee shop with yellow lights and bookshelves, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-task-3_512x512_retry_512x512.png
+2025-12-28 21:32:26 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-task-3_512x512_retry_512x512.png, 评分: -0.0789, 耗时: 0.0575秒
+2025-12-28 21:32:26 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:32:26] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:32:27 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A vibrant festival with fireworks and people in traditional clothing, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-14_512x512.png
+2025-12-28 21:32:27 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-14_512x512.png, 评分: 0.4734, 耗时: 0.0575秒
+2025-12-28 21:32:27 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:32:27] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:32:30 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: An old train crossing a bridge over a deep valley, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-task-6_512x512_retry_512x512.png
+2025-12-28 21:32:30 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-task-6_512x512_retry_512x512.png, 评分: 0.8085, 耗时: 0.0525秒
+2025-12-28 21:32:30 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:32:30] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:32:31 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A mysterious ancient temple overgrown with jungle plants, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-16_512x512.png
+2025-12-28 21:32:31 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-16_512x512.png, 评分: 1.1273, 耗时: 0.0562秒
+2025-12-28 21:32:31 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:32:31] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:32:32 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A giant tree with houses built into its branches in a fantasy world, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-18_512x512.png
+2025-12-28 21:32:32 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-18_512x512.png, 评分: 1.1839, 耗时: 0.0539秒
+2025-12-28 21:32:32 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:32:32] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:32:33 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A snowy forest with northern lights and a frozen river, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-10_512x512.png
+2025-12-28 21:32:33 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-10_512x512.png, 评分: 1.1403, 耗时: 0.0870秒
+2025-12-28 21:32:33 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:32:33] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:32:34 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A busy street market in Asia with people selling food, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-task-9_512x512_retry_512x512.png
+2025-12-28 21:32:34 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-task-9_512x512_retry_512x512.png, 评分: 0.2785, 耗时: 0.0583秒
+2025-12-28 21:32:34 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:32:34] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:32:35 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A medieval village with cobblestone streets and lanterns at night, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-11_512x512.png
+2025-12-28 21:32:35 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-11_512x512.png, 评分: 0.8190, 耗时: 0.0519秒
+2025-12-28 21:32:35 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:32:35] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:32:38 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A futuristic robot helping children in a school classroom, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-task-12_512x512_retry_512x512.png
+2025-12-28 21:32:38 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-task-12_512x512_retry_512x512.png, 评分: 0.9993, 耗时: 0.0512秒
+2025-12-28 21:32:38 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:32:38] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:32:38 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A tranquil lakeside cabin under a starry night sky, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-13_512x512.png
+2025-12-28 21:32:38 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-13_512x512.png, 评分: 1.0840, 耗时: 0.0531秒
+2025-12-28 21:32:38 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:32:38] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:32:40 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A ship sailing through stormy seas with massive waves, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-15_512x512.png
+2025-12-28 21:32:40 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-15_512x512.png, 评分: 0.6306, 耗时: 0.0505秒
+2025-12-28 21:32:40 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:32:40] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:32:42 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A vibrant festival with fireworks and people in traditional clothing, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-task-14_512x512_retry_512x512.png
+2025-12-28 21:32:42 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-task-14_512x512_retry_512x512.png, 评分: 0.7437, 耗时: 0.0644秒
+2025-12-28 21:32:42 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:32:42] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:32:43 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A futuristic train station bustling with travelers and holograms, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-17_512x512.png
+2025-12-28 21:32:43 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-17_512x512.png, 评分: 0.2320, 耗时: 0.0525秒
+2025-12-28 21:32:43 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:32:43] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:32:46 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A ship sailing through stormy seas with massive waves, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-task-15_512x512_retry_512x512.png
+2025-12-28 21:32:46 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: An artist’s studio filled with colorful paintings and sunlight streaming in, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-19_512x512.png
+2025-12-28 21:32:46 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-19_512x512.png, 评分: -1.8094, 耗时: 0.0666秒
+2025-12-28 21:32:46 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:32:46] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:32:46 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-task-15_512x512_retry_512x512.png, 评分: 1.4918, 耗时: 0.0719秒
+2025-12-28 21:32:46 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:32:46] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:32:51 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: A futuristic train station bustling with travelers and holograms, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-task-17_512x512_retry_512x512.png
+2025-12-28 21:32:51 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp2_pp1_patch1_512x512_task-task-task-17_512x512_retry_512x512.png, 评分: 0.7436, 耗时: 0.0765秒
+2025-12-28 21:32:51 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:32:51] "POST /score HTTP/1.1" 200 -
+2025-12-28 21:32:55 - __main__ - INFO - [SCORE] 收到评分请求 - prompt: An artist’s studio filled with colorful paintings and sunlight streaming in, image_path: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-task-19_512x512_retry_512x512.png
+2025-12-28 21:32:55 - __main__ - INFO - [SCORE] 图片路径: /home/infer/liuyijun/Hetu-dit-1228/Hetu-dit-master-1228/scripts/results/stable_diffusion_3_result_dp1_cfg1_ulysses2_ring1_tp1_texttp1_pp1_patch1_512x512_task-task-task-19_512x512_retry_512x512.png, 评分: 0.5616, 耗时: 0.0560秒
+2025-12-28 21:32:55 - werkzeug - INFO - 127.0.0.1 - - [28/Dec/2025 21:32:55] "POST /score HTTP/1.1" 200 -
